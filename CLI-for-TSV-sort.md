@@ -38,7 +38,6 @@ package main
 import (
 	"fmt"
 	"os"
-	"runtime"
 	"strings"
 	"time"
 
@@ -121,7 +120,6 @@ func checkAction(context *cli.Context) {
 	indexer.Analyze()
 	elapsed = time.Since(astart)
 	fmt.Printf("Analyze took %s\n\n", elapsed)
-	runtime.GC()
 
 	fmt.Println("Sorting...")
 	sstart := time.Now()
