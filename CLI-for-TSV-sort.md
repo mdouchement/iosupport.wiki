@@ -68,11 +68,11 @@ var sortCommand = cli.Command{
 	Name:      "sort",
 	ShortName: "s",
 	Usage:     "sort a TSV",
-	Action:    checkAction,
-	Flags:     checkFlags,
+	Action:    sortAction,
+	Flags:     sortFlags,
 }
 
-var checkFlags = []cli.Flag{
+var sortFlags = []cli.Flag{
 	cli.StringFlag{
 		Name:  "f, fields",
 		Usage: "Ordered list of columns name to be sorted (pattern: 'col5,col4')",
@@ -95,7 +95,7 @@ var checkFlags = []cli.Flag{
 	},
 }
 
-func checkAction(context *cli.Context) {
+func sortAction(context *cli.Context) {
 	inputPath := context.String("i")
 	header := context.Bool("H")
 	separator := context.String("s")
