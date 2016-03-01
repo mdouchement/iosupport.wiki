@@ -117,7 +117,8 @@ func checkAction(context *cli.Context) {
 
 	fmt.Println("Analyzing...")
 	astart := time.Now()
-	indexer.Analyze()
+	err = indexer.Analyze()
+        check(err)
 	elapsed = time.Since(astart)
 	fmt.Printf("Analyze took %s\n\n", elapsed)
 
